@@ -230,8 +230,8 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  padding: 28px 28px 32px;
+  justify-content: flex-start;
+  padding: 20px 20px 24px;
   overflow: hidden;
 }
 
@@ -395,27 +395,26 @@ body {
 
 .photo-frame {
   position: relative;
-  padding: 6px;
+  padding: 5px;
   background: #fff;
   box-shadow:
     0 1px 3px rgba(0,0,0,0.07),
     0 4px 12px rgba(0,0,0,0.05),
     inset 0 0 0 1px rgba(0,0,0,0.03);
-  margin: 8px 0;
+  margin: 6px 0;
   transform: rotate(var(--rotation, 0deg));
   transition: transform 0.4s ease;
   flex: 1;
   min-height: 0;
   overflow: hidden;
   display: flex;
-  flex-direction: column;
 }
 
 .photo-placeholder {
   width: 100%;
   height: 100%;
-  min-height: 80px;
-  background: linear-gradient(135deg, var(--blush) 0%, var(--antique-white) 50%, #e8ddd0 100%);
+  min-height: 60px;
+  background: #f5ede4;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -447,7 +446,7 @@ body {
 .photo-img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   display: block;
   filter: saturate(0.92) contrast(1.02);
   position: absolute;
@@ -572,14 +571,14 @@ body {
 
 .dual-photos {
   display: flex;
-  gap: 8px;
+  gap: 6px;
   width: 100%;
-  margin: 6px 0;
+  margin: 4px 0;
   flex: 1;
   min-height: 0;
 }
 
-.dual-photos .photo-frame { flex: 1; min-height: 0; }
+.dual-photos .photo-frame { flex: 1; min-height: 0; margin: 0; }
 
 /* ═══ DEDICATION / CLOSING ═══ */
 
@@ -726,15 +725,19 @@ body {
 /* ═══ RESPONSIVE ═══ */
 
 @media (max-width: 768px) {
-  .page-inner { padding: 28px 20px 26px; }
+  .page-inner { padding: 16px 14px 18px; }
   .cover-content { padding: 34px 18px; }
-  .dual-photos { flex-direction: column; gap: 5px; }
-  .dual-photos .photo-placeholder { min-height: 120px; }
+  .dual-photos { flex-direction: column; gap: 4px; }
+  .dual-photos .photo-placeholder { min-height: 80px; }
   .nav-controls { bottom: 10px; padding: 7px 16px; gap: 10px; }
   .nav-btn { width: 32px; height: 32px; font-size: 0.95rem; }
   .cover-border-outer { inset: 7px; }
   .cover-border-inner { inset: 12px; }
   .book-pages-edge { display: none; }
+  .page-title { font-size: clamp(0.9rem, 4vw, 1.2rem); margin-bottom: 2px; }
+  .page-quote { font-size: 0.55rem; margin-top: 4px; }
+  .ornament { margin: 2px 0; }
+  .photo-frame { margin: 3px 0; padding: 3px; }
 }
 
 @media (max-width: 400px) {
